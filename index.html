@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Qualidade">
-  <link rel="stylesheet" href="styles.css?v=7.06">
+  <link rel="stylesheet" href="styles.css?v=7.07">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -842,13 +842,11 @@
         <div><h1 class="title">Relatório pronto</h1><p class="muted">Confira o texto abaixo</p></div>
       </div>
       <pre class="report-text" id="done-text" tabindex="0"></pre>
+      <button class="btn btn-primary copy-under" type="button" data-copy="done"><svg><use href="#i-copy"/></svg>Copiar relatório</button>
       <div class="photo-blocks" id="done-photos" hidden></div>
       <div class="actions">
         <button class="btn btn-primary" type="button" id="save-report"><svg><use href="#i-save"/></svg><span id="save-label">Salvar relatório</span></button>
-        <div class="actions-row">
-          <button class="btn btn-outline" type="button" data-copy="done"><svg><use href="#i-copy"/></svg>Copiar</button>
-          <button class="btn btn-outline" type="button" data-share="done"><svg><use href="#i-share"/></svg>Enviar</button>
-        </div>
+        <button class="btn btn-outline" type="button" data-share="done"><svg><use href="#i-share"/></svg>Enviar</button>
         <button class="btn btn-quiet" type="button" id="new-after-save" hidden><svg><use href="#i-plus"/></svg>Novo relatório</button>
       </div>
     </section>
@@ -878,11 +876,9 @@
           </div>
           <p class="cloud-until" id="view-cloud-until" hidden></p>
           <pre class="report-text" id="view-text" tabindex="0"></pre>
+          <button class="btn btn-primary copy-under" type="button" data-copy="view"><svg><use href="#i-copy"/></svg>Copiar relatório</button>
           <div class="photo-blocks" id="view-photos" hidden></div>
-          <div class="actions-row">
-            <button class="btn btn-primary" type="button" data-copy="view"><svg><use href="#i-copy"/></svg>Copiar para o Meixin</button>
-            <button class="btn btn-outline" type="button" data-share="view"><svg><use href="#i-share"/></svg>Enviar</button>
-          </div>
+          <button class="btn btn-outline" type="button" data-share="view"><svg><use href="#i-share"/></svg>Enviar</button>
           <button class="btn btn-outline" type="button" id="edit-report"><svg><use href="#i-edit"/></svg>Editar (vira rascunho)</button>
           <button class="btn btn-quiet danger" type="button" id="delete-report"><svg><use href="#i-trash"/></svg>Apagar este relatório</button>
         </div>
@@ -1013,7 +1009,7 @@
 
   <script src="data.js?v=7.03"></script>
   <script src="corretor.js?v=7.00"></script>
-  <script src="app.js?v=7.06"></script>
+  <script src="app.js?v=7.07"></script>
   <script type="module" src="cloud.js?v=7.06"></script>
 </body>
 </html>

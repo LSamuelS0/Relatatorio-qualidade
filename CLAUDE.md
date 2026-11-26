@@ -44,7 +44,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 | `manifest.webmanifest`, `icons/` | App instalável ("Instalar no celular" / tela inicial) |
 | `README.md` | Apresentação do projeto |
 
-Versão atual dos arquivos: `?v=7.00` (`app.js`, `styles.css`, `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
+Versão atual dos arquivos: `?v=7.00` (`app.js`, `styles.css`: `?v=7.07`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
 
 ## Versão 7 (17/11/2026, pedido do dono)
 
@@ -96,7 +96,7 @@ Telas (versão 2.0, visual simplificado):
 4. **Janela da máquina** — botões grandes com as peças daquela máquina + Setup / Parada + Confirmar.
 4b. **Troca de turno** — máscara "Alinhamento PQC Injetora" (detalhes abaixo).
 4c. **Bloqueio** — máscara "Bloqueio Injetora" com 3 fotos (detalhes abaixo).
-5. **Relatório pronto** — texto gerado, Salvar relatório, Copiar, Enviar e Novo relatório (após salvar).
+5. **Relatório pronto** — texto gerado, **Copiar relatório logo abaixo do texto** (antes das fotos; pedido do dono em 26/11/2026, no lugar do Copiar do fim da página), Salvar relatório, Enviar e Novo relatório (após salvar). Em Meus relatórios também: "Copiar relatório" logo abaixo do texto.
 6. **Meus relatórios** — lista dos salvos; ao abrir: Copiar para o Meixin, Enviar, Editar (vira rascunho), Apagar. No computador, lista e texto lado a lado.
 
 Regras de funcionamento:

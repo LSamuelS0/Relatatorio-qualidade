@@ -505,3 +505,6 @@ h1,h2,p{margin:0}
 @media (max-width:420px){ .topbar-row .brand-name{display:none} }
 /* Scrap com 5 opções: a última ocupa a linha inteira */
 .turno-pick.four .turno:last-child:nth-child(odd){grid-column:1 / -1}
+
+/* Botão "Copiar relatório" logo abaixo do texto (26/11/2026) */
+.copy-under{width:100%;margin-top:-4px}
