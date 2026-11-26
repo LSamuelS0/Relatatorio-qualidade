@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Qualidade">
-  <link rel="stylesheet" href="styles.css?v=7.05">
+  <link rel="stylesheet" href="styles.css?v=7.06">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -62,7 +62,10 @@
         <span class="brand-name">Relatório da Qualidade</span>
       </button>
       <div class="user-chip" id="user-chip" hidden>
-        <span id="user-name">—</span>
+        <button type="button" class="user-who" id="user-who" aria-label="Seu nome (toque para mudar)">
+          <strong id="user-display" hidden></strong>
+          <span id="user-name">—</span>
+        </button>
         <button type="button" class="sync-dot" id="sync-dot" title="Sincronização" aria-label="Situação da sincronização"></button>
         <button type="button" class="text-btn" id="logout">Sair</button>
       </div>
@@ -103,6 +106,15 @@
 
     <!-- 1. Escolher a linha -->
     <section class="screen" id="screen-home" data-screen="home" hidden>
+      <form class="name-card" id="home-name" hidden>
+        <label class="field-label" for="name-input">Qual é o seu nome?</label>
+        <small>Vai aparecer no topo do app, em todos os aparelhos em que você entrar.</small>
+        <div class="name-row">
+          <input class="text-input" id="name-input" autocomplete="name" maxlength="30" placeholder="SEU NOME">
+          <button class="btn btn-primary" type="submit">Salvar</button>
+        </div>
+      </form>
+
       <h1 class="title">Em qual linha você está?</h1>
 
       <button class="big-card" type="button" data-line-start="injetora">
@@ -524,6 +536,7 @@
           <button type="button" class="turno crit" data-choice="scrap" data-value="NÃO" role="radio">Não</button>
           <button type="button" class="turno crit small-text" data-choice="scrap" data-value="EM ANÁLISE" role="radio">Em análise</button>
           <button type="button" class="turno crit small-text" data-choice="scrap" data-value="INSPEÇÃO" role="radio">Inspeção</button>
+          <button type="button" class="turno crit small-text" data-choice="scrap" data-value="RETRABALHO" role="radio">Retrabalho</button>
         </div>
       </div>
       <label class="field" for="b-posicao">
@@ -1000,7 +1013,7 @@
 
   <script src="data.js?v=7.03"></script>
   <script src="corretor.js?v=7.00"></script>
-  <script src="app.js?v=7.05"></script>
-  <script type="module" src="cloud.js?v=7.04"></script>
+  <script src="app.js?v=7.06"></script>
+  <script type="module" src="cloud.js?v=7.06"></script>
 </body>
 </html>

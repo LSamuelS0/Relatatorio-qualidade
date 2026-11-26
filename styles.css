@@ -490,3 +490,18 @@ h1,h2,p{margin:0}
 .pass-eye:active{background:var(--green-soft)}
 .pass-eye[aria-pressed="true"]{color:var(--green)}
 .pass-eye svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Senha aparece como foi digitada (maiúsculas e minúsculas) — 26/11/2026 */
+#login-pass{text-transform:none}
+/* Nome da pessoa no topo — 26/11/2026 */
+.user-who{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;background:none;border:0;padding:2px 4px;font:inherit;color:var(--muted);cursor:pointer;min-width:0;max-width:44vw}
+.user-who strong{font-size:14.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.user-who strong + span{font-size:11.5px;font-weight:700}
+.name-card{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--green-soft);border:2px solid var(--green)}
+.name-card small{color:var(--muted);font-size:13px}
+.name-row{display:flex;gap:8px}
+.name-row .text-input{flex:1;min-width:0}
+.name-row .btn{width:auto;flex:none;padding:0 18px;min-height:48px}
+@media (max-width:420px){ .topbar-row .brand-name{display:none} }
+/* Scrap com 5 opções: a última ocupa a linha inteira */
+.turno-pick.four .turno:last-child:nth-child(odd){grid-column:1 / -1}

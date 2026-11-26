@@ -44,7 +44,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 | `manifest.webmanifest`, `icons/` | App instalável ("Instalar no celular" / tela inicial) |
 | `README.md` | Apresentação do projeto |
 
-Versão atual dos arquivos: `?v=7.00` (`app.js`, `styles.css`: `?v=7.05`; `cloud.js`: `?v=7.04`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
+Versão atual dos arquivos: `?v=7.00` (`app.js`, `styles.css`, `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
 
 ## Versão 7 (17/11/2026, pedido do dono)
 
@@ -200,7 +200,7 @@ RESPONSÁVEL 责任部门: <texto>
 
 CRITICIDADE 关键性: <ALTA | MÉDIA | BAIXA>
 
-SCRAP 废料: <SIM | NÃO | EM ANÁLISE>
+SCRAP 废料: <SIM | NÃO | EM ANÁLISE | INSPEÇÃO | RETRABALHO>
 
 POSIÇÃO 物料所在位置: <texto>
 
@@ -268,6 +268,7 @@ Mesmos campos, regras e fotos da Injetora (N/A, linha em branco após título, m
 - **Peças:** como antes — fotos Conforme, Não conforme e Localização.
 - **Pallet:** sem as fotos Conforme e Não conforme; **só a Localização**, que já é a não conformidade. O texto da máscara é o mesmo. O título da tela mostra "Pallet · Injetora" / "Peças · Estamparia"; listas e rascunhos mostram o tipo.
 - **Scrap** ganhou a opção **Inspeção** (`INSPEÇÃO`): Sim · Não · Em análise · Inspeção (botões 2×2).
+- **Scrap: Retrabalho (26/11/2026):** quinta opção **Retrabalho** (`RETRABALHO`), ocupando a linha inteira embaixo das outras quatro.
 
 ## Parada de máquina (as duas linhas, 12/11/2026)
 
@@ -342,6 +343,8 @@ Objetivo: registrar os problemas da linha ao longo do dia para acompanhar quais 
 
 ## Banco de dados (Firebase)
 
+- **Nome no topo (26/11/2026):** o topo mostra o **nome** da pessoa (em cima) e a matrícula (embaixo). Sem nome, a tela inicial mostra o cartão **"Qual é o seu nome?"**; tocar no nome do topo deixa mudar. O nome fica no próprio login do Firebase (`displayName`, via `Cloud.setName` / `updateProfile`) — vale em todos os aparelhos e **não usa o banco, então não precisou de regra nova** — e no aparelho (`rq.names.v1`; mudado sem internet fica em `rq.namePending.v1` e é enviado depois). No celular estreito, o texto "Relatório da Qualidade" do topo some para caber o nome.
+- **Senha como foi digitada (26/11/2026):** o campo Senha não fica mais em maiúsculas na tela (`#login-pass{text-transform:none}`); com o olho aberto, aparece exatamente como foi escrita (ex.: `R73004`, `Ra73004`). A senha nunca foi alterada, só a aparência.
 - **Olhinho da senha (26/11/2026):** no campo Senha do "Entrar", botão de olho à direita: olho aberto = senha à mostra, olho riscado = senha escondida (padrão). Volta a esconder ao sair da conta.
 - **Login:** tela "Entrar" com matrícula (**4 a 8 números**; aceito desde 26/11/2026, quando o dono criou a conta `73004`, de 5 números) ou `ADM` + senha. O `cloud.js` converte para e-mail interno: `123456@relatorio-qualidade.app`, `adm@relatorio-qualidade.app`. Contas são criadas no Firebase → Authentication. **A senha do ADM nunca vai para o código nem para este arquivo.**
 - **Administrador:** UID `Rxejtj0jgEUEGfTup3yK9ngMvtH3` (conta ADM). Está em `cloud.js` e em `firestore.rules`.

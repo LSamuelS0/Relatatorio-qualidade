@@ -22,7 +22,7 @@
    ===================================================================== */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore, doc, setDoc, getDoc, getDocFromServer, deleteDoc, collection, query, where, getDocs, onSnapshot
@@ -86,7 +86,7 @@ const Cloud = {
 
   onUser(callback) {
     onAuthStateChanged(auth, user => {
-      Cloud.user = user ? { uid: user.uid, login: emailToLogin(user.email), admin: user.uid === ADMIN_UID } : null;
+      Cloud.user = user ? { uid: user.uid, login: emailToLogin(user.email), admin: user.uid === ADMIN_UID, name: user.displayName || "" } : null;
       callback(Cloud.user);
     });
   },
@@ -98,6 +98,14 @@ const Cloud = {
   },
 
   signOut: () => signOut(auth),
+
+  /* Nome da pessoa (aparece no topo). Fica no próprio login do Firebase (displayName):
+     não usa o banco, então não precisa de regra nova. */
+  async setName(name) {
+    if (!auth.currentUser) throw new Error("sem-login");
+    await updateProfile(auth.currentUser, { displayName: name });
+    if (Cloud.user) Cloud.user.name = name;
+  },
 
   /* Teste direto no servidor: mostra se o banco existe e se as regras deixam ler. */
   async ping() {

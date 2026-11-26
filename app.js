@@ -2471,8 +2471,64 @@
     user = account;
     $("user-name").textContent = account.admin ? "ADM" : account.login;
     $("user-chip").hidden = false;
+    paintName();
     paintSync();
   }
+
+  /* ---------- Nome da pessoa no topo (26/11/2026) ----------
+     Guardado no login do Firebase (displayName, vale em todos os aparelhos) e no aparelho
+     (rq.names.v1, para aparecer sem internet). Sem nome: cartão "Qual é o seu nome?" na tela inicial.
+     Tocar no nome do topo deixa mudar. */
+  const KEY_NAMES = "rq.names.v1";
+  const KEY_NAME_PENDING = "rq.namePending.v1";
+  const cleanName = text => String(text || "").replace(/\s+/g, " ").trim().toLocaleUpperCase("pt-BR").slice(0, 30);
+  function nameOf(account) {
+    if (!account) return "";
+    return load(KEY_NAMES, {})[account.uid] || cleanName(account.name);
+  }
+  function paintName() {
+    const name = nameOf(user);
+    $("user-display").textContent = name;
+    $("user-display").hidden = !name;
+    $("home-name").hidden = !user || Boolean(name);
+  }
+  async function pushName() {
+    const pending = load(KEY_NAME_PENDING, null);
+    if (!pending || !user || pending.uid !== user.uid || !cloudOk() || !Cloud.setName) return;
+    try {
+      await withTimeout(Cloud.setName(pending.name));
+      forget(KEY_NAME_PENDING);
+    } catch (error) { console.warn("[Nome] não enviado", error); }
+  }
+  function setName(text) {
+    const name = cleanName(text);
+    if (!user) return;
+    const names = load(KEY_NAMES, {});
+    if (name) names[user.uid] = name; else delete names[user.uid];
+    store(KEY_NAMES, names);
+    store(KEY_NAME_PENDING, { uid: user.uid, name });
+    paintName();
+    pushName();
+  }
+  $("home-name").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = cleanName($("name-input").value);
+    if (!name) { $("name-input").focus(); return; }
+    setName(name);
+    toast("Pronto, " + name.split(" ")[0] + "!");
+  });
+  $("name-input").addEventListener("input", event => {
+    const input = event.target;
+    const caret = input.selectionStart;
+    const upper = input.value.toLocaleUpperCase("pt-BR");
+    if (upper !== input.value) { input.value = upper; input.setSelectionRange(caret, caret); }
+  });
+  $("user-who").addEventListener("click", () => {
+    if (!user) return;
+    const typed = prompt("Seu nome (aparece no topo do app):", nameOf(user));
+    if (typed === null) return;
+    setName(typed);
+  });
 
   /* Abrir o app com a conta salva no aparelho, sem esperar o Firebase (funciona sem internet).
      Os relatórios, rascunhos e fotos já estão no aparelho. */
@@ -2487,6 +2543,14 @@
   async function onLogin(account) {
     cloudAuthed = true;
     store(KEY_ACCOUNT, { uid: account.uid, login: account.login, admin: Boolean(account.admin) });
+    // nome que veio do Firebase (de outro aparelho) vale, a não ser que haja um mudado aqui sem enviar
+    const pendingName = load(KEY_NAME_PENDING, null);
+    if (account.name && !(pendingName && pendingName.uid === account.uid)) {
+      const names = load(KEY_NAMES, {});
+      names[account.uid] = cleanName(account.name);
+      store(KEY_NAMES, names);
+    }
+    setTimeout(pushName, 1500);
     if (user && user.uid === account.uid) {
       // já estava aberto com a conta salva: só liga a nuvem, sem mudar a tela
       showAccount(account);
