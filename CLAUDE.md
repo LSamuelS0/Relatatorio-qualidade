@@ -44,7 +44,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 | `manifest.webmanifest`, `icons/` | App instalável ("Instalar no celular" / tela inicial) |
 | `README.md` | Apresentação do projeto |
 
-Versão atual dos arquivos: `?v=7.00` (`app.js` e `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
+Versão atual dos arquivos: `?v=7.00` (`app.js`, `cloud.js`: `?v=7.04`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
 
 ## Versão 7 (17/11/2026, pedido do dono)
 
@@ -342,7 +342,7 @@ Objetivo: registrar os problemas da linha ao longo do dia para acompanhar quais 
 
 ## Banco de dados (Firebase)
 
-- **Login:** tela "Entrar" com matrícula (6 números) ou `ADM` + senha. O `cloud.js` converte para e-mail interno: `123456@relatorio-qualidade.app`, `adm@relatorio-qualidade.app`. Contas são criadas no Firebase → Authentication. **A senha do ADM nunca vai para o código nem para este arquivo.**
+- **Login:** tela "Entrar" com matrícula (**4 a 8 números**; aceito desde 26/11/2026, quando o dono criou a conta `73004`, de 5 números) ou `ADM` + senha. O `cloud.js` converte para e-mail interno: `123456@relatorio-qualidade.app`, `adm@relatorio-qualidade.app`. Contas são criadas no Firebase → Authentication. **A senha do ADM nunca vai para o código nem para este arquivo.**
 - **Administrador:** UID `Rxejtj0jgEUEGfTup3yK9ngMvtH3` (conta ADM). Está em `cloud.js` e em `firestore.rules`.
 - **Firestore (plano grátis Spark):**
   - `relatorios/{id}` e `rascunhos/{id}`: o mesmo objeto do app + `owner` (uid de quem fez).

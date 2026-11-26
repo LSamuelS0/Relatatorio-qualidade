@@ -2541,7 +2541,8 @@
 
   /* Tela de entrar */
   const LOGIN_ERRORS = {
-    "login-invalido": "Digite os 6 números da matrícula.",
+    "login-invalido": "Digite os números da sua matrícula.",
+    "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.",
     "auth/invalid-credential": "Matrícula ou senha incorretas.",
     "auth/invalid-login-credentials": "Matrícula ou senha incorretas.",
     "auth/wrong-password": "Matrícula ou senha incorretas.",

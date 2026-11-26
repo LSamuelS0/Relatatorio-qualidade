@@ -45,11 +45,11 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-/* Matrícula (6 números) ou ADM → e-mail interno usado no Firebase. */
+/* Matrícula (4 a 8 números; ex.: 73004, 123456) ou ADM → e-mail interno usado no Firebase. */
 function loginToEmail(login) {
   const value = String(login || "").trim().toUpperCase();
   if (value === "ADM") return "adm@" + EMAIL_DOMAIN;
-  if (/^\d{6}$/.test(value)) return value + "@" + EMAIL_DOMAIN;
+  if (/^\d{4,8}$/.test(value)) return value + "@" + EMAIL_DOMAIN;
   return null;
 }
 function emailToLogin(email) {
