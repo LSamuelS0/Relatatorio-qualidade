@@ -2533,6 +2533,7 @@
     draft = null; shift = null; block = null; parada = null; adminLine = null;
     $("user-chip").hidden = true;
     $("login-pass").value = "";
+    showPassword(false);
     const saved = load(KEY_ACCOUNT, null);
     if (saved && saved.login && saved.login !== "ADM") $("login-user").value = saved.login;
     paintSync();
@@ -2559,6 +2560,16 @@
     $("login-error").textContent = message || "";
     $("login-error").hidden = !message;
   }
+  /* Olhinho da senha: olho aberto = senha à mostra; olho fechado (riscado) = senha escondida. */
+  function showPassword(show) {
+    $("login-pass").type = show ? "text" : "password";
+    $("login-eye").setAttribute("aria-pressed", String(show));
+    $("login-eye").setAttribute("aria-label", show ? "Esconder senha" : "Mostrar senha");
+    $("login-eye").querySelector("use").setAttribute("href", show ? "#i-eye" : "#i-eye-off");
+  }
+  $("login-eye").addEventListener("mousedown", event => event.preventDefault()); // não tira o cursor da senha
+  $("login-eye").addEventListener("click", () => showPassword($("login-pass").type === "password"));
+
   $("login-user").addEventListener("input", event => {
     const input = event.target;
     const caret = input.selectionStart;
