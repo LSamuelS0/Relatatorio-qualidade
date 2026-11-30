@@ -1,6 +1,6 @@
 # Plano de evolução — Sistema de Gestão da Qualidade
 
-**Versão:** 0.1 | **Data:** 30/11/2026 | **Estado:** planejamento, não implementado.
+**Versão:** 0.2 | **Data:** 30/11/2026 | **Estado:** planejamento, não implementado.
 
 ## 1. Objetivo
 Evoluir o site de relatórios para uma central de acompanhamento operacional da qualidade em tempo real, conectando produção e laboratório. Reduzir digitação, duplicidade de registros e tempo de resposta a desvios, com foco preventivo.
@@ -68,6 +68,7 @@ Excel: avaliar Microsoft 365/OneDrive/SharePoint com Power Automate ou Graph, co
 | Q08 | Gráficos limpos e filtros | Alta | Pendente |
 | Q09 | Integração Excel | Média | Pendente |
 | Q10 | Voz, QR, fotos, offline e inspeção contínua | Futuro | Pendente |
+| Q11 | Modo TV e identificação automática do autor de cada alteração | Alta | Pendente |
 
 ## 10. Critérios de aceite
 - Registrar ocorrência sem quantidade e sem navegar por etapas.
@@ -86,5 +87,16 @@ Cadastro real de máquinas e produtos; categorias definitivas; perfis e permiss�
 |---|---|---|---|
 | 30/11/2026 | 0.1 | Consolidação das ideias de monitoramento, ocorrências, relatórios, gráficos e Excel | Documentado |
 
+| 30/11/2026 | 0.2 | Modo TV, atualização automática e rastreabilidade de alterações | Documentado |
+
 ## 13. Manutenção deste documento
 Antes de alterar o código, consultar este plano e o README do projeto. Atualizar o backlog e o registro de alterações a cada entrega, incluindo ID, decisão, arquivos afetados, testes realizados, resultado e referência ao commit/PR. Estados: pendente, em desenvolvimento, em teste, concluído, bloqueado. Não marcar concluído sem verificação. Registrar novas ideias separadamente das decisões aprovadas. Exemplos neste documento são fictícios; dados empresariais reais devem permanecer em ambiente autorizado.
+
+## 14. Modo televisão e rastreabilidade (requisito confirmado)
+- Tela dedicada de monitoramento contínuo nas TVs do laboratório, somente leitura, sem atualização manual. Exibir Estamparia e Injetora, máquinas, produto atual, condição, última alteração, horário e nome de quem registrou.
+- Atualizar automaticamente após cada gravação confirmada, inclusive setup, troca de molde, troca de produto, ajustes, bloqueios, liberações e correções. Exibir feed cronológico com máquina, evento, horário e autor em cada linha; preservar eventos anteriores.
+- Identificar autor por conta autenticada, no servidor, sem digitação manual; distinguir autor do registro de executor da intervenção. Registrar ID do autor, nome de exibição, horário do evento e horário de gravação, valores anteriores e novos quando aplicável. Correções geram histórico, não apagam autoria anterior.
+- Layout TV: tela cheia, alto contraste, fontes legíveis à distância, sem menus ou textos cortados. Tema escuro é proposta, não decisão final. Destacar alterações recentes discretamente e manter bloqueios ativos visíveis.
+- Indicar desconexão/dados desatualizados e última sincronização; reconectar e recuperar eventos perdidos automaticamente. Não mostrar 'ao vivo' quando desconectado.
+- Restringir painel e nomes a ambiente interno autorizado; não publicar dados reais no repositório público. Definir política de exibição de nomes e permissões com a empresa.
+- Aceite: usuário A registra setup em um dispositivo; TV atualiza sem intervenção, mostrando máquina, horário e autor. Usuário B registra troca de molde/produto; TV mostra novo estado e mantém ambos os eventos no histórico. Testar bloqueio, liberação, reconexão e legibilidade na TV real. Meta de latência e resolução da TV a definir.
