@@ -1,5 +1,11 @@
 # Relatório da Qualidade
 
+## Atualização visual 7.08 (30/11/2026)
+
+- Identidade corporativa clean: cabeçalho verde escuro, fundo cinza claro, cartões com bordas discretas, contadores maiores e faixas de situação nas máquinas.
+- Formulários continuam em uma única tela de preenchimento, sem etapas numeradas; fluxo de revisão e geração existente preservado.
+- Sem mudanças no JavaScript, máscaras, dados ou regras do Firebase. Validação visual em aparelhos ainda pendente.
+
 Aplicativo web simples para montar relatórios de produção e qualidade. Atende duas linhas: **Injetora (plástico)** e **Estamparia (metal)**, com os mesmos relatórios e o mesmo padrão de escrita.
 
 ## Acessar o aplicativo
