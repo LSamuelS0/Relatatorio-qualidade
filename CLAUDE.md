@@ -1,5 +1,11 @@
 # Relatório da Qualidade — contexto do projeto
 
+## Atualização visual 7.08 (30/11/2026)
+
+- Identidade corporativa clean: cabeçalho verde escuro, fundo cinza claro, cartões com bordas discretas, contadores maiores e faixas de situação nas máquinas.
+- Formulários continuam em uma única tela de preenchimento, sem etapas numeradas; fluxo de revisão e geração existente preservado.
+- Sem mudanças no JavaScript, máscaras, dados ou regras do Firebase. Validação visual em aparelhos ainda pendente.
+
 > Leia este arquivo antes de qualquer mudança. Ele resume o que o app faz hoje, as regras
 > que precisam ser seguidas e o que está planejado. Atualize-o sempre que algo mudar.
 
@@ -44,7 +50,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 | `manifest.webmanifest`, `icons/` | App instalável ("Instalar no celular" / tela inicial) |
 | `README.md` | Apresentação do projeto |
 
-Versão atual dos arquivos: `?v=7.00` (`app.js`, `styles.css`: `?v=7.07`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
+Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.07`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
 
 ## Versão 7 (17/11/2026, pedido do dono)
 
