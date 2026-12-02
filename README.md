@@ -43,7 +43,7 @@ O aplicativo pode ser acessado diretamente pelo celular ou computador, sem preci
 - Login com matrícula e senha; relatórios, rascunhos e fotos salvos no Firebase (celular e computador com a mesma conta).
 - **Rascunhos** na tela inicial: tudo o que foi começado e não salvo, de qualquer tipo.
 - Textos e caixas de texto crescem com o conteúdo, sem barra de rolagem.
-- Padrão de escrita: tudo em maiúsculas e cada linha começando com traço e espaço (`- `).
+- Padrão de escrita: maiúsculas e tópicos/sublistas automáticos editáveis.
 - Funciona no celular e no computador.
 
 ## Arquivos
@@ -89,3 +89,8 @@ O `data.js` tem três partes:
 - Persistência de cadastros e histórico de relatórios.
 
 > Esta versão é a primeira entrega funcional. Os relatórios ainda não implementados aparecem como opções em preparação, para não gerar registros incompletos.
+## Formatação 7.09 (02/12/2026)
+
+Enter em tópico normal insere linha em branco e `- `; após dois-pontos ou subitem preenchido insere ` • `. Enter em subitem vazio retorna ao tópico principal com linha em branco. Marcadores editáveis, maiúsculas preservadas. Campos data-nodash mantêm exceção. Sem mudança nas regras Firebase. Validação em aparelhos pendente.
+
+Segurança pendente: conferir e exportar cadastros no Firebase, migrar catálogo completo preservando alterações ADM, revisar autorização e cache offline por conta, validar antes de retirar dados empresariais do código e tratar histórico público. Aguardar acesso do responsável ao console.
