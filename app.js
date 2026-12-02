@@ -442,7 +442,7 @@
     SHIFT_FIELDS.forEach((field, index) => {
       lines.push(T[field.key]);
       let value = standardize(report.fields[field.key] || "").split("\n")
-        .filter(line => line.trim() !== "-").join("\n").replace(/\s+$/, "").replace(/^\s*\n/, "");
+        .filter(line => !/^[-•]$/.test(line.trim())).join("\n").replace(/\s+$/, "").replace(/^\s*\n/, "");
       // Pontos de atenção e Pendências vazios saem como "- N/A"
       if (!value && (field.key === "atencao" || field.key === "pendencias")) value = T.vazio;
       // linha em branco entre o título e o texto (o texto não fica grudado no título)
@@ -499,54 +499,44 @@
     area.style.height = "auto";
     area.style.height = area.scrollHeight + 4 + "px";
   }
-  // Vale para toda caixa de texto do app, inclusive de máscaras novas.
-  /* Padrão de escrita (todas as caixas de texto):
-     - tudo em MAIÚSCULAS;
-     - toda linha com texto começa com traço "-".
-     Roda antes dos outros "input" (captura), para o rascunho já guardar o texto padronizado. */
-  // Padrão: "- TEXTO EM MAIÚSCULAS" (traço, espaço, texto). Acentos mantidos.
-  const contentStart = line => { const m = line.match(/^\s*(-\s*)?/); return m ? m[0].length : 0; };
-  function standardLine(line) {
-    const upper = line.toLocaleUpperCase("pt-BR");
-    const content = upper.slice(contentStart(upper));
-    if (content.trim() === "") return upper; // linha vazia ou só o traço: deixa como está
-    return "- " + content;
-  }
-  function standardize(text) {
-    return text.split("\n").map(standardLine).join("\n");
-  }
-
+  // Marcadores inseridos por ação, nunca restaurados ao apagar.
+  function standardize(text) { return text.toLocaleUpperCase("pt-BR"); }
   function applyStandard(area) {
-    if (area.dataset.nodash) {
-      const caret = area.selectionStart;
-      const upper = area.value.toLocaleUpperCase("pt-BR");
-      if (upper !== area.value) { area.value = upper; area.setSelectionRange(caret, caret); }
-      return;
-    }
-    const before = area.value;
-    const after = standardize(before);
-    if (after === before) return;
-    // recalcula a posição do cursor na linha em que a pessoa está escrevendo
-    const caret = area.selectionStart;
-    const lines = before.split("\n");
-    const prefix = before.slice(0, caret).split("\n");
-    const row = prefix.length - 1;
-    let position = 0;
-    for (let i = 0; i < row; i++) position += standardLine(lines[i]).length + 1;
-    const line = lines[row];
-    const fixed = standardLine(line);
-    const column = prefix[row].length;
-    if (fixed === line.toLocaleUpperCase("pt-BR")) {
-      position += column;
-    } else {
-      const oldStart = contentStart(line);
-      position += 2 + Math.max(0, column - oldStart);
-    }
-    area.value = after;
-    area.setSelectionRange(position, position);
+    const old = area.value, upper = standardize(old);
+    if (old === upper) return;
+    const start = standardize(old.slice(0, area.selectionStart)).length;
+    const end = standardize(old.slice(0, area.selectionEnd)).length;
+    area.value = upper;
+    area.setSelectionRange(start, end);
   }
-
-  let composing = false; // teclado do celular ainda montando a palavra
+  function nextTopic(value, start, end) {
+    const lineStart = value.lastIndexOf("\n", start - 1) + 1;
+    const line = value.slice(lineStart, start);
+    const tail = value.slice(end).split("\n")[0];
+    if (/^\s*•\s*$/.test(line) && !tail.trim())
+      return { start: lineStart, end: end + tail.length, text: "\n- " };
+    if (/^\s*-\s*$/.test(line) && !tail.trim())
+      return { start: lineStart, end: end + tail.length, text: "" };
+    return { start, end, text: /^\s*•/.test(line) || /:\s*$/.test(line) ? "\n • " : "\n\n- " };
+  }
+  let composing = false;
+  function insertTopic(area) {
+    const edit = nextTopic(area.value, area.selectionStart, area.selectionEnd);
+    area.setRangeText(edit.text, edit.start, edit.end, "end");
+    area.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  document.addEventListener("beforeinput", event => {
+    const area = event.target;
+    if (!area.matches("textarea") || area.dataset.nodash || composing || event.isComposing || !event.cancelable) return;
+    if (/^(insertLineBreak|insertParagraph)$/.test(event.inputType)) {
+      event.preventDefault();
+      insertTopic(area);
+    } else if (event.inputType === "insertText" && event.data && !area.value) {
+      event.preventDefault();
+      area.setRangeText(/^[\s•-]/.test(event.data) ? event.data : "- " + event.data, 0, 0, "end");
+      area.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }, true);
   document.addEventListener("compositionstart", event => { if (event.target.matches("textarea")) composing = true; }, true);
   document.addEventListener("compositionend", event => {
     if (!event.target.matches("textarea")) return;
@@ -555,9 +545,21 @@
     event.target.dispatchEvent(new Event("input", { bubbles: true }));
   }, true);
   document.addEventListener("input", event => {
-    if (!event.target.matches("textarea")) return;
-    if (!composing && !event.isComposing) applyStandard(event.target);
-    fit(event.target);
+    const area = event.target;
+    if (!area.matches("textarea")) return;
+    if (!composing && !event.isComposing) {
+      if (!area.dataset.nodash && /^(insertLineBreak|insertParagraph)$/.test(event.inputType || "")) {
+        const pos = area.selectionStart;
+        if (pos > 0 && area.value[pos - 1] === "\n") {
+          const original = area.value.slice(0, pos - 1) + area.value.slice(pos);
+          const edit = nextTopic(original, pos - 1, pos - 1);
+          area.value = original;
+          area.setRangeText(edit.text, edit.start, edit.end, "end");
+        }
+      }
+      applyStandard(area);
+    }
+    fit(area);
   }, true);
   document.addEventListener("blur", event => {
     if (!event.target.matches || !event.target.matches("textarea")) return;
@@ -827,7 +829,7 @@
   }
 
   function cleanMulti(text) {
-    return standardize(text || "").split("\n").filter(line => line.trim() !== "-").join("\n").replace(/\s+$/, "").replace(/^\s*\n/, "");
+    return standardize(text || "").split("\n").filter(line => !/^[-•]$/.test(line.trim())).join("\n").replace(/\s+$/, "").replace(/^\s*\n/, "");
   }
 
   function buildBlockText(report) {
