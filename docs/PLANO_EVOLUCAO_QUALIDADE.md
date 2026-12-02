@@ -100,3 +100,9 @@ Antes de alterar o código, consultar este plano e o README do projeto. Atualiza
 - Indicar desconexão/dados desatualizados e última sincronização; reconectar e recuperar eventos perdidos automaticamente. Não mostrar 'ao vivo' quando desconectado.
 - Restringir painel e nomes a ambiente interno autorizado; não publicar dados reais no repositório público. Definir política de exibição de nomes e permissões com a empresa.
 - Aceite: usuário A registra setup em um dispositivo; TV atualiza sem intervenção, mostrando máquina, horário e autor. Usuário B registra troca de molde/produto; TV mostra novo estado e mantém ambos os eventos no histórico. Testar bloqueio, liberação, reconexão e legibilidade na TV real. Meta de latência e resolução da TV a definir.
+
+## Formatação 7.09 (02/12/2026)
+
+Enter em tópico normal insere linha em branco e `- `; após dois-pontos ou subitem preenchido insere ` • `. Enter em subitem vazio retorna ao tópico principal com linha em branco. Marcadores editáveis, maiúsculas preservadas. Campos data-nodash mantêm exceção. Sem mudança nas regras Firebase. Validação em aparelhos pendente.
+
+Segurança pendente: conferir e exportar cadastros no Firebase, migrar catálogo completo preservando alterações ADM, revisar autorização e cache offline por conta, validar antes de retirar dados empresariais do código e tratar histórico público. Aguardar acesso do responsável ao console.
