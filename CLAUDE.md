@@ -50,7 +50,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 | `manifest.webmanifest`, `icons/` | App instalável ("Instalar no celular" / tela inicial) |
 | `README.md` | Apresentação do projeto |
 
-Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.07`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
+Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.09`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
 
 ## Versão 7 (17/11/2026, pedido do dono)
 
@@ -112,7 +112,7 @@ Regras de funcionamento:
 - **Depois de salvar:** o relatório vai para Meus relatórios e o formulário fica **limpo**. A tela "Relatório pronto" mostra o que foi salvo, sem botão de voltar; "Novo relatório" abre o formulário limpo. Um formulário limpo só vira rascunho depois de alterado.
 - **Editar um salvo:** em Meus relatórios, "Editar (vira rascunho)" cria uma cópia em Rascunhos; o salvo original não muda. Ao salvar a cópia, ela vira um relatório novo.
 - Tocar num bloco de relatório (Início de turno, Troca de turno) sempre começa um relatório **novo**; para continuar um anterior, usa-se Rascunhos. "Recomeçar"/"Limpar" descartam o rascunho atual.
-- **Padrão de escrita (regra geral, toda caixa de texto):** tudo em **MAIÚSCULAS** (acentos mantidos, do jeito que a pessoa escreveu) e **toda linha com texto começa com traço e espaço** (`- `). Linhas em branco ficam em branco. Ex.:
+- **Padrão de escrita (regra geral, toda caixa de texto):** tudo em **MAIÚSCULAS** (acentos mantidos, do jeito que a pessoa escreveu) e **tópicos e sublistas automáticos editáveis**. Linhas em branco ficam em branco. Ex.:
   ```
   - MÁQUINA 17 ESTAVA COM VARIAÇÃO NO PESO OCASIONANDO QUEBRA E TRINCA NAS PEÇAS SOLDADAS
   - MÁQUINA 18 RODOU BEM
@@ -467,3 +467,9 @@ principal por tela, status nunca só por cor, sem informação solta.
 - Não mexer na parte fixa das máscaras no código; o dono ajusta os textos pelo editor de Máscaras do ADM. Ao criar máscara nova, colocar os textos fixos em `MASK_DEFAULTS` e `MASK_LABELS`.
 - Seguir a regra da vírgula e da barra em qualquer peça nova.
 - Atualizar este arquivo e o `README.md` quando algo mudar.
+
+## Formatação 7.09 (02/12/2026)
+
+Enter em tópico normal insere linha em branco e `- `; após dois-pontos ou subitem preenchido insere ` • `. Enter em subitem vazio retorna ao tópico principal com linha em branco. Marcadores editáveis, maiúsculas preservadas. Campos data-nodash mantêm exceção. Sem mudança nas regras Firebase. Validação em aparelhos pendente.
+
+Segurança pendente: conferir e exportar cadastros no Firebase, migrar catálogo completo preservando alterações ADM, revisar autorização e cache offline por conta, validar antes de retirar dados empresariais do código e tratar histórico público. Aguardar acesso do responsável ao console.
