@@ -94,3 +94,5 @@ O `data.js` tem três partes:
 Enter em tópico normal insere linha em branco e `- `; após dois-pontos ou subitem preenchido insere ` • `. Enter em subitem vazio retorna ao tópico principal com linha em branco. Marcadores editáveis, maiúsculas preservadas. Campos data-nodash mantêm exceção. Sem mudança nas regras Firebase. Validação em aparelhos pendente.
 
 Segurança pendente: conferir e exportar cadastros no Firebase, migrar catálogo completo preservando alterações ADM, revisar autorização e cache offline por conta, validar antes de retirar dados empresariais do código e tratar histórico público. Aguardar acesso do responsável ao console.
+
+- 7.10 (05/12/2026): ao focar campo vazio, o primeiro `- ` aparece com cursor após o espaço; pode ser apagado durante a edição. Marcador inicial intocado é retirado ao sair do campo, sem gravar rascunho vazio. Validação em dispositivos pendente.
