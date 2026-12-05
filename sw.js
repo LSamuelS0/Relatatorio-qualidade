@@ -10,7 +10,7 @@
      relatórios no próprio aparelho e envia quando a internet voltar.
    Ao mudar a lista de arquivos, aumente CACHE.
    ===================================================================== */
-const CACHE = "rq-app-v7h";
+const CACHE = "rq-app-v7i";
 const SHELL = [
   "./",
   "./index.html",
