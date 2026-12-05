@@ -517,12 +517,24 @@
       return { start: lineStart, end: end + tail.length, text: "\n- " };
     if (/^\s*-\s*$/.test(line) && !tail.trim())
       return { start: lineStart, end: end + tail.length, text: "" };
-    return { start, end, text: /^\s*•/.test(line) || /:\s*$/.test(line) ? "\n • " : "\n\n- " };
+    const sub = /^\s*•/.test(line) || /:\s*$/.test(line);
+    // Reaproveita linhas vazias abaixo do cursor, sem consumir texto existente.
+    const right = value.slice(end);
+    const blank = right.match(/^[ \t]*(?:\n[ \t]*)+/);
+    if (blank && !tail.trim()) {
+      const rest = right.slice(blank[0].length);
+      // Se já existe um tópico abaixo, conserva seu marcador e conteúdo.
+      const existing = rest.match(sub ? /^•[ \t]*/ : /^-[ \t]*/);
+      if (existing) return { start, end: end + blank[0].length + existing[0].length, text: sub ? "\n • " : "\n\n- " };
+      return { start, end: end + blank[0].length, text: (sub ? "\n • " : "\n\n- ") + (rest ? "\n" : ""), caretOffset: sub ? 4 : 4 };
+    }
+    return { start, end, text: sub ? "\n • " : "\n\n- " };
   }
   let composing = false;
   function insertTopic(area) {
     const edit = nextTopic(area.value, area.selectionStart, area.selectionEnd);
     area.setRangeText(edit.text, edit.start, edit.end, "end");
+    if (edit.caretOffset !== undefined) area.setSelectionRange(edit.start + edit.caretOffset, edit.start + edit.caretOffset);
     area.dispatchEvent(new Event("input", { bubbles: true }));
   }
   // Primeiro foco: mostra o marcador sem gravar um rascunho vazio.
@@ -570,6 +582,7 @@
           const edit = nextTopic(original, pos - 1, pos - 1);
           area.value = original;
           area.setRangeText(edit.text, edit.start, edit.end, "end");
+    if (edit.caretOffset !== undefined) area.setSelectionRange(edit.start + edit.caretOffset, edit.start + edit.caretOffset);
         }
       }
       applyStandard(area);
