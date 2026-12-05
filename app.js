@@ -525,16 +525,31 @@
     area.setRangeText(edit.text, edit.start, edit.end, "end");
     area.dispatchEvent(new Event("input", { bubbles: true }));
   }
+  // Primeiro foco: mostra o marcador sem gravar um rascunho vazio.
+  const autoFirstMarker = new WeakSet();
+  document.addEventListener("focusin", event => {
+    const area = event.target;
+    if (!area.matches("textarea") || area.dataset.nodash || area.value) return;
+    area.value = "- ";
+    autoFirstMarker.add(area);
+    area.setSelectionRange(2, 2);
+    fit(area);
+  });
+  document.addEventListener("focusout", event => {
+    const area = event.target;
+    if (!area.matches("textarea")) return;
+    if (autoFirstMarker.has(area) && area.value === "- ") {
+      area.value = "";
+      fit(area);
+    }
+    autoFirstMarker.delete(area);
+  });
   document.addEventListener("beforeinput", event => {
     const area = event.target;
     if (!area.matches("textarea") || area.dataset.nodash || composing || event.isComposing || !event.cancelable) return;
     if (/^(insertLineBreak|insertParagraph)$/.test(event.inputType)) {
       event.preventDefault();
       insertTopic(area);
-    } else if (event.inputType === "insertText" && event.data && !area.value) {
-      event.preventDefault();
-      area.setRangeText(/^[\s•-]/.test(event.data) ? event.data : "- " + event.data, 0, 0, "end");
-      area.dispatchEvent(new Event("input", { bubbles: true }));
     }
   }, true);
   document.addEventListener("compositionstart", event => { if (event.target.matches("textarea")) composing = true; }, true);
