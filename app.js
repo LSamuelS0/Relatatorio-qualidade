@@ -57,6 +57,18 @@
     target.machines.splice(0, target.machines.length, ...clone(source.machines));
     Object.keys(target.items).forEach(key => delete target.items[key]);
     Object.assign(target.items, clone(source.items));
+    if (line === "estamparia") {
+      for (const model of ["550","580","601","640"]) {
+        const oldName = "Balancer " + model, newName = "Conjunto Anel Hidro " + model;
+        if (Object.prototype.hasOwnProperty.call(target.items, oldName)) {
+          if (!Object.prototype.hasOwnProperty.call(target.items, newName)) target.items[newName] = target.items[oldName];
+          delete target.items[oldName];
+        }
+        target.machines.forEach(machine => {
+          if (Array.isArray(machine.items)) machine.items = [...new Set(machine.items.map(name => name === oldName ? newName : name))];
+        });
+      }
+    }
     if (source !== cad || line !== "estamparia") return finishCadastro(line);
     // Nomes corrigidos depois de publicados: troca pelas peças certas do data.js
     target.machines.forEach(machine => {
@@ -969,7 +981,15 @@
   }
   function lineProducts(line) {
     if (line === "estamparia") return itemProducts("estamparia", false);
-    return PRODUCTS.map(item => ({ ...item, line: "injetora" })).concat(itemProducts("injetora", true));
+    const combined = ["550","580","601"].map(model => {
+      const up = DATA.parts.find(part => part.name.toLowerCase() === ("Balancer Ring Up " + model).toLowerCase());
+      const down = DATA.parts.find(part => part.name.toLowerCase() === ("Balancer Ring Down " + model).toLowerCase());
+      if (!up || !down) return null;
+      const code = up.code + " / " + down.code;
+      const name = "BALANCER RING UP / RING DOWN " + model;
+      return {code, name, label: code + " - " + name, line:"injetora"};
+    }).filter(Boolean);
+    return PRODUCTS.map(item => ({ ...item, line: "injetora" })).concat(combined, itemProducts("injetora", true));
   }
   function productsFor(line) {
     const own = line === "estamparia" ? "estamparia" : "injetora";
