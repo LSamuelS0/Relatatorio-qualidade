@@ -645,8 +645,9 @@
 
     <!-- 3d1. Auditoria 6M (espaço reservado para Injetora e Estamparia) -->
     <section class="screen screen-shift" id="screen-audit" data-screen="audit" hidden>
-      <div class="head-row"><button class="icon-btn" type="button" data-go="type" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><div class="head-text"><h1>Auditoria 6M</h1><span data-line-name>Injetora</span></div></div>
-      <div id="audit-form"></div><button class="btn btn-primary" type="button" id="audit-done">Ver relatório pronto</button>
+      <div class="head-row"><button class="icon-btn" type="button" data-go="type" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><div class="head-text"><h1>Auditoria 6M</h1><span data-line-name>Injetora</span></div><button class="text-btn" type="button" id="audit-restart">Limpar</button></div>
+      <template id="audit-form"></template>
+      <div class="bottom-bar"><button class="btn btn-primary" type="button" id="audit-done">Ver relatório pronto<svg><use href="#i-arrow"/></svg></button></div>
     </section>
 
     <!-- 3d. Lançar ocorrência -->
@@ -1000,7 +1001,7 @@
 
   <script src="data.js?v=7.03"></script>
   <script src="corretor.js?v=7.00"></script>
-  <script src="app.js?v=7.13"></script>
+  <script src="app.js?v=7.14"></script>
   <script type="module" src="cloud.js?v=7.06"></script>
 </body>
 </html>
