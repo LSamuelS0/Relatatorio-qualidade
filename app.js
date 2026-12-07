@@ -1429,7 +1429,15 @@
     if (container.hidden) return;
     let nc=false;
     for (const item of report.type==="audit"?auditSlots(report):photoBlocksOf(report)) {
-      if(report.type==="audit" && item.key!=="proof" && !nc){const h=document.createElement("h3");h.textContent="-NC ENCONTRADA 发现的不符合项";container.append(h);nc=true;}
+      if(report.type==="audit" && item.key!=="proof" && !nc){
+        const ncTitle="-NC ENCONTRADA 发现的不符合项";
+        const ncCard=document.createElement("div");ncCard.className="photo-block";
+        const h=document.createElement("strong");h.className="field-label";h.textContent=ncTitle;
+        const copy=document.createElement("button");copy.type="button";copy.className="btn btn-outline btn-small";
+        copy.append(icon("i-copy"),document.createTextNode("Copiar título"));
+        copy.addEventListener("click",async()=>toast((await copyText(ncTitle))?"Título copiado":"Não deu para copiar"));
+        ncCard.append(h,copy);container.append(ncCard);nc=true;
+      }
       const card = document.createElement("div");
       card.className = "photo-block";
       const head = document.createElement("div");
@@ -1442,8 +1450,14 @@
       copyTitle.className = "btn btn-outline btn-small";
       copyTitle.append(icon("i-copy"), document.createTextNode("Copiar título"));
       copyTitle.addEventListener("click", async () => toast((await copyText(titleText)) ? "Título copiado" : "Não deu para copiar"));
-      if(report.type==="audit"&&item.key==="proof")head.append(title);else head.append(title, copyTitle);
-      card.appendChild(head);
+      if(report.type==="audit"){
+        title.className="field-label";
+        card.append(title);
+        if(item.key!=="proof")card.append(copyTitle);
+      }else{
+        head.append(title,copyTitle);
+        card.appendChild(head);
+      }
 
       const ids = idsOf(report, item.key);
       let shown = 0;
