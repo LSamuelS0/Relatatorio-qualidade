@@ -384,9 +384,9 @@
           <strong>Ocorrências do dia</strong>
         </button>
       </div>
-      <button class="row-card soon-card" type="button" data-go="audit">
+      <button class="row-card" type="button" id="start-audit">
         <svg class="row-icon"><use href="#i-shield"/></svg>
-        <span class="row-text"><strong>Auditoria 6M</strong><small>Em breve</small></span>
+        <span class="row-text"><strong id="audit-button-label">Auditoria 6M</strong><small>Registrar auditoria</small></span>
         <svg class="chev"><use href="#i-next"/></svg>
       </button>
     </section>
@@ -651,11 +651,7 @@
       <button class="back" type="button" data-go="type"><svg><use href="#i-back"/></svg>Voltar</button>
       <p class="eyebrow" data-line-upper>INJETORA</p>
       <h1 class="title">Auditoria 6M</h1>
-      <div class="audit-box">
-        <span class="big-icon"><svg><use href="#i-shield"/></svg></span>
-        <strong>Em construção</strong>
-        <p class="muted">Espaço reservado para a Auditoria 6M da Injetora e da Estamparia: Mão de obra, Método, Máquina, Material, Medição e Meio ambiente.</p>
-      </div>
+      <div id="audit-form"></div><button class="btn btn-primary" type="button" id="audit-done">Ver relatório pronto</button>
     </section>
 
     <!-- 3d. Lançar ocorrência -->
@@ -1009,7 +1005,7 @@
 
   <script src="data.js?v=7.03"></script>
   <script src="corretor.js?v=7.00"></script>
-  <script src="app.js?v=7.11"></script>
+  <script src="app.js?v=7.12"></script>
   <script type="module" src="cloud.js?v=7.06"></script>
 </body>
 </html>
