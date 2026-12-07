@@ -36,7 +36,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 - Repositório: `LSamuelS0/Relatatorio-qualidade` (público).
 - Site: https://lsamuels0.github.io/Relatatorio-qualidade/ (GitHub Pages).
 - Publicação: todo push na `main` publica sozinho (`.github/workflows/deploy-pages.yml`), em 1–2 min.
-- **Combinado com o dono: todas as mudanças vão direto na `main`**, para testar e validar no site.
+- **Publicar na main somente após aprovação explícita do proprietário.**
 
 ## Arquivos
 
@@ -53,7 +53,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 | `manifest.webmanifest`, `icons/` | App instalável ("Instalar no celular" / tela inicial) |
 | `README.md` | Apresentação do projeto |
 
-Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.11`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
+Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.14`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
 
 ## Versão 7 (17/11/2026, pedido do dono)
 
@@ -483,3 +483,6 @@ Segurança pendente: conferir e exportar cadastros no Firebase, migrar catálogo
 
 ## Regra obrigatória de identidade visual (07/12/2026)
 Antes de implementar ou modificar telas, comparar index.html e styles.css com os relatórios existentes (Funcionamento, Troca, Bloqueio, Parada). Reutilizar tile/tile-icon no grupo verde de relatórios Meixin, head-row/head-text/icon-btn, screen-shift, field/field-label/text-input, photo-add/photo-block, btn/btn-primary e btn-quiet danger. Preservar tokens CSS, paleta, tipografia, espaçamento, bordas e responsividade; não introduzir cores ou estilos independentes. Manter formulário 6M em uma página, máscaras e lógica intactas. Validar visual em celular e desktop antes de considerar concluído.
+
+## Procedimento de desenvolvimento — versão 7.14
+Antes de editar, ler CLAUDE.md, AUDITORIA-6M.md, index.html, styles.css e app.js. Usar Troca de turno como referência visual do 6M. Reutilizar classes, cores e fontes; preservar máscaras, persistência, fotos e sincronização. Não alterar telas fora do escopo. Atualizar versão e cache. Comparar em celular e desktop ou declarar testes pendentes. Avisar previamente se houver mudança nas regras Firebase. Apresentar proposta e aguardar aprovação antes de publicar na main.
