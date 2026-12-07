@@ -1,5 +1,8 @@
 # Relatório da Qualidade — contexto do projeto
 
+## Auditoria 6M (07/12/2026)
+Consulte `AUDITORIA-6M.md` antes de alterar auditorias. Módulo inicial implementado; validação em aparelhos pendente. As regras e máscaras oficiais estão nesse arquivo.
+
 ## Atualização visual 7.08 (30/11/2026)
 
 - Identidade corporativa clean: cabeçalho verde escuro, fundo cinza claro, cartões com bordas discretas, contadores maiores e faixas de situação nas máquinas.
@@ -77,7 +80,7 @@ Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.11`; `styles.css`: `?v=7.
 - Fontes: `ERROS` (palavras escritas errado), `ACENTOS` (palavras que só existem com acento) e regras de terminação (-CAO→-ÇÃO, -AVEL→-ÁVEL, -ENCIA→-ÊNCIA, -ARIO→-ÁRIO, -ICIO→-ÍCIO…). Palavras que existem com e sem acento (ESTA/ESTÁ, E/É) ficam de fora de propósito. Para acrescentar palavra: colocar a forma certa em `ACENTOS` ou `ERRADO=CERTO` em `ERROS`.
 
 ### Organização visual
-- "O que você vai registrar?" em grupos: **Relatórios para o Meixin** (verde: Funcionamento, Troca de turno, Bloqueio, Parada) e **Acompanhamento da linha** (azul: Lançar ocorrência, Ocorrências do dia); Auditoria 6M virou um cartão discreto "Em breve".
+- "O que você vai registrar?" em grupos: **Relatórios para o Meixin** (verde: Funcionamento, Troca de turno, Bloqueio, Parada) e **Acompanhamento da linha** (azul: Lançar ocorrência, Ocorrências do dia); Auditoria 6M possui entrada direta por setor.
 
 ## Linhas de produção
 
