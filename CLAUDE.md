@@ -480,3 +480,6 @@ Segurança pendente: conferir e exportar cadastros no Firebase, migrar catálogo
 - 7.10 (05/12/2026): ao focar campo vazio, o primeiro `- ` aparece com cursor após o espaço; pode ser apagado durante a edição. Marcador inicial intocado é retirado ao sair do campo, sem gravar rascunho vazio. Validação em dispositivos pendente.
 
 - 7.11 (05/12/2026): Enter reaproveita linhas vazias existentes abaixo do cursor, sem acumular espaçamento nem apagar texto posterior. Validação em aparelhos pendente.
+
+## Regra obrigatória de identidade visual (07/12/2026)
+Antes de implementar ou modificar telas, comparar index.html e styles.css com os relatórios existentes (Funcionamento, Troca, Bloqueio, Parada). Reutilizar tile/tile-icon no grupo verde de relatórios Meixin, head-row/head-text/icon-btn, screen-shift, field/field-label/text-input, photo-add/photo-block, btn/btn-primary e btn-quiet danger. Preservar tokens CSS, paleta, tipografia, espaçamento, bordas e responsividade; não introduzir cores ou estilos independentes. Manter formulário 6M em uma página, máscaras e lógica intactas. Validar visual em celular e desktop antes de considerar concluído.
