@@ -372,6 +372,7 @@
           <span class="tile-icon"><svg><use href="#i-stop"/></svg></span>
           <strong>Parada de máquina</strong>
         </button>
+        <button class="tile" type="button" id="start-audit"><span class="tile-icon"><svg><use href="#i-shield"/></svg></span><strong id="audit-button-label">Auditoria 6M</strong></button>
       </div>
       <h2 class="section-label"><svg><use href="#i-chart"/></svg>Acompanhamento da linha</h2>
       <div class="tiles tiles-occ">
@@ -384,11 +385,7 @@
           <strong>Ocorrências do dia</strong>
         </button>
       </div>
-      <button class="row-card" type="button" id="start-audit">
-        <svg class="row-icon"><use href="#i-shield"/></svg>
-        <span class="row-text"><strong id="audit-button-label">Auditoria 6M</strong><small>Registrar auditoria</small></span>
-        <svg class="chev"><use href="#i-next"/></svg>
-      </button>
+
     </section>
 
     <!-- 3. Máquinas -->
@@ -647,10 +644,8 @@
     </section>
 
     <!-- 3d1. Auditoria 6M (espaço reservado para Injetora e Estamparia) -->
-    <section class="screen" id="screen-audit" data-screen="audit" hidden>
-      <button class="back" type="button" data-go="type"><svg><use href="#i-back"/></svg>Voltar</button>
-      <p class="eyebrow" data-line-upper>INJETORA</p>
-      <h1 class="title">Auditoria 6M</h1>
+    <section class="screen screen-shift" id="screen-audit" data-screen="audit" hidden>
+      <div class="head-row"><button class="icon-btn" type="button" data-go="type" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><div class="head-text"><h1>Auditoria 6M</h1><span data-line-name>Injetora</span></div></div>
       <div id="audit-form"></div><button class="btn btn-primary" type="button" id="audit-done">Ver relatório pronto</button>
     </section>
 
@@ -1005,7 +1000,7 @@
 
   <script src="data.js?v=7.03"></script>
   <script src="corretor.js?v=7.00"></script>
-  <script src="app.js?v=7.12"></script>
+  <script src="app.js?v=7.13"></script>
   <script type="module" src="cloud.js?v=7.06"></script>
 </body>
 </html>
