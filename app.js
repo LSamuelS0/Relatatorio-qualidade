@@ -840,12 +840,22 @@
     return [{key:"proof",title:"Comprovante de lançamento"}, ...AUDIT_LABELS.map((title,i)=>({key:"m"+(i+1),title}))].filter(x=>idsOf(item,x.key).length);
   }
   function renderAudit() {
-    const item=audit, root=$("audit-form"); root.replaceChildren();
-    const heading=document.createElement("h2");heading.className="section-label";heading.textContent=auditTitle(lineOf(item));root.append(heading);
+    const item=audit, anchor=$("audit-form"), root=document.createDocumentFragment();
+    const screen=anchor.parentElement;
+    screen.querySelectorAll("[data-audit-generated]").forEach(el=>el.remove());
+    const heading=document.createElement("h2");heading.className="subtitle";heading.textContent=auditTitle(lineOf(item));root.append(heading);
     for(const [key,label] of Object.entries(auditFields)){
       const wrap=document.createElement("div");wrap.className="field";
       const lab=document.createElement("label");lab.className="field-label";lab.textContent=label;
-      const select=key==="area"||key==="turno";
+      if(key==="turno"){
+        const group=document.createElement("div");group.className="turno-pick";group.setAttribute("role","radiogroup");group.setAttribute("aria-label","Turno");
+        for(const value of ["T1","T2","T3"]){
+          const button=document.createElement("button");button.type="button";button.className="turno";button.textContent=value;button.setAttribute("role","radio");button.setAttribute("aria-checked",String(item.fields.turno===value));button.disabled=auditBusy;
+          button.onclick=()=>{item.fields.turno=value;keepDraft(item);for(const b of group.children)b.setAttribute("aria-checked",String(b===button));};group.append(button);
+        }
+        wrap.append(lab,group);root.append(wrap);continue;
+      }
+      const select=key==="area";
       const input=document.createElement(select?"select":"input");input.className="text-input";input.id="audit-"+key;lab.htmlFor=input.id;
       if(select){const options=key==="turno"?["T1","T2","T3"]:lineOf(item)==="estamparia"?AUDIT_METAL:Array.from({length:19},(_,i)=>"Máquina "+String(i+1).padStart(2,"0"));for(const value of ["",...options])input.add(new Option(value||"Selecione",value));}
       else {input.type=key==="date"?"date":"text";input.autocapitalize="characters";}
@@ -853,14 +863,17 @@
     }
     const slots=[{key:"proof",title:"Comprovante de lançamento"},...AUDIT_LABELS.map((title,i)=>({key:"m"+(i+1),title}))];
     for(const slot of slots){
-      if(slot.key==="m1"){const h=document.createElement("h2");h.className="section-label";h.textContent="-NC ENCONTRADA 发现的不符合项";root.append(h);}
-      const card=document.createElement("div");card.className="photo-block";const title=document.createElement("strong");title.textContent=slot.title;card.append(title);
-      const input=document.createElement("input");input.type="file";input.accept="image/*";input.multiple=true;input.disabled=auditBusy;input.hidden=true;const add=document.createElement("button");add.type="button";add.className="photo-add";add.disabled=auditBusy;add.append(icon("i-plus"),document.createTextNode(idsOf(item,slot.key).length?"Adicionar mais fotos":"Adicionar fotos"));add.onclick=()=>input.click();card.append(input,add);
-      input.addEventListener("change",async()=>{if(auditBusy)return;const files=Array.from(input.files||[]);auditBusy=true;root.querySelectorAll('input[type=file],button').forEach(el=>el.disabled=true);$("audit-done").disabled=true;try{for(const file of files){const blob=await shrinkPhoto(file);const id=newId();await putPhoto(id,blob);item.photos[slot.key]=idsOf(item,slot.key).concat(id);keepDraft(item);}}catch(e){toast("Não foi possível guardar todas as fotos");}finally{auditBusy=false;$("audit-done").disabled=false;if(audit===item&&screenNow==="audit")renderAudit();}});
-      for(const id of idsOf(item,slot.key)){const row=document.createElement("div");const img=document.createElement("img");img.alt=slot.title;photoUrl(id).then(url=>{if(url)img.src=url;});const remove=document.createElement("button");remove.type="button";remove.className="btn btn-quiet danger btn-small";remove.append(icon("i-trash"),document.createTextNode("Remover foto"));remove.disabled=auditBusy;remove.onclick=()=>{item.photos[slot.key]=idsOf(item,slot.key).filter(x=>x!==id);keepDraft(item);renderAudit();cleanPhotos();};row.append(img,remove);card.append(row);}
+      if(slot.key==="m1"){const h=document.createElement("h2");h.className="subtitle";h.textContent="-NC ENCONTRADA 发现的不符合项";root.append(h);}
+      const card=document.createElement("div");card.className="photo-slot";const title=document.createElement("span");title.className="field-label";title.textContent=slot.title;card.append(title);
+      const input=document.createElement("input");input.type="file";input.accept="image/*";input.multiple=true;input.disabled=auditBusy;input.hidden=true;const add=document.createElement("button");add.type="button";add.className="photo-add";add.disabled=auditBusy;add.append(icon("i-camera"),document.createTextNode(idsOf(item,slot.key).length?"Adicionar mais fotos":"Adicionar fotos"));add.onclick=()=>input.click();card.append(input,add);
+      input.addEventListener("change",async()=>{if(auditBusy)return;const files=Array.from(input.files||[]);auditBusy=true;screen.querySelectorAll('[data-audit-generated] input[type=file],[data-audit-generated] button').forEach(el=>el.disabled=true);$("audit-restart").disabled=true;$("audit-done").disabled=true;try{for(const file of files){const blob=await shrinkPhoto(file);const id=newId();await putPhoto(id,blob);item.photos[slot.key]=idsOf(item,slot.key).concat(id);keepDraft(item);}}catch(e){toast("Não foi possível guardar todas as fotos");}finally{auditBusy=false;$("audit-done").disabled=false;$("audit-restart").disabled=false;if(audit===item&&screenNow==="audit")renderAudit();}});
+      for(const id of idsOf(item,slot.key)){const row=document.createElement("figure");row.className="photo-preview";const img=document.createElement("img");img.alt=slot.title;photoUrl(id).then(url=>{if(url)img.src=url;});const remove=document.createElement("button");remove.type="button";remove.className="btn btn-quiet danger btn-small";remove.append(icon("i-trash"),document.createTextNode("Remover foto"));remove.disabled=auditBusy;remove.onclick=()=>{item.photos[slot.key]=idsOf(item,slot.key).filter(x=>x!==id);keepDraft(item);renderAudit();cleanPhotos();};row.append(img,remove);card.append(row);}
       root.append(card);
     }
+    for(const el of root.children)el.setAttribute("data-audit-generated","");
+    anchor.before(root);
   }
+  $("audit-restart").addEventListener("click",()=>{if(auditBusy)return;if(confirm("Limpar todos os campos e fotos da auditoria 6M?")){const line=lineOf(audit);dropDraft(audit.id);setLine(line);newAudit();renderAudit();cleanPhotos();toast("Campos limpos");}});
   $("audit-done").addEventListener("click",()=>{if(auditBusy)return;if(!audit.fields.area||!audit.fields.turno||!audit.fields.date){toast("Selecione data, área e turno");return;}keepDraft(audit);active="audit";go("done");});
   $("start-audit").addEventListener("click",()=>{newAudit();go("audit");});
 
