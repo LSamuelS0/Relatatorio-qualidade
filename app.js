@@ -22,6 +22,7 @@
   function setLine(line) {
     LINE = LINES[line] ? line : "injetora";
     machines = LINES[LINE].machines;
+    if ($("audit-button-label")) $("audit-button-label").textContent = LINES[LINE].name + " 6M";
     document.querySelectorAll("[data-line-name]").forEach(element => { element.textContent = LINES[LINE].name; });
     document.querySelectorAll("[data-line-upper]").forEach(element => { element.textContent = LINES[LINE].name.toLocaleUpperCase("pt-BR"); });
   }
@@ -300,7 +301,7 @@
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
   function listDrafts() {
-    return load(KEY_DRAFTS, []).filter(item => item && item.id && ["inicio", "troca", "bloqueio", "parada"].includes(item.type));
+    return load(KEY_DRAFTS, []).filter(item => item && item.id && ["inicio", "troca", "bloqueio", "parada", "audit"].includes(item.type));
   }
   function keepDraft(item) {
     // mantém o prazo na nuvem e a marca "só neste aparelho" da cópia guardada
@@ -814,6 +815,7 @@
       listDrafts().forEach(collect);
       load(KEY_REPORTS, []).forEach(collect);
       collect(block);
+      collect(audit);
       collect(parada);
       load(KEY_OCC, []).forEach(collect);
       collect(occ);
@@ -822,6 +824,45 @@
       await Promise.all((ids || []).filter(id => !used.has(id)).map(id => deletePhoto(id)));
     } catch (error) { /* sem IndexedDB: nada a limpar */ }
   }
+
+  const AUDIT_LABELS = ["1M MÃO DE OBRA 操作员:", "2M MÁQUINA 机器:", "3M MATERIAL 材料:", "4M MÉTODO 方法:", "5M MEIO AMBIENTE 环境:", "6M MEDIDA 测量:"];
+  const AUDIT_METAL = ["Balancer 1","Balancer 2","Balancer 3","Balancer 4","Balancer 5","Balancer 6","Linha do Cesto Manual 1","Linha do Cesto Automatizada 2","Linha do Cesto Automatizada 3","Linha do Gabinete","Prensa 80 / 110","Prensa Progressiva","Prensa Transfer"];
+  const auditTitle = line => "Ⓜ️AUDITORIA 6M 审计 - FABRICAÇÃO " + (line === "estamparia" ? "METAL 钣金" : "PLÁSTICO 注塑") + "🕵️‍♂️⚙️";
+  const auditFields = {date:"DATA 生产日期:",area:"ÁREA 区域:",turno:"TURNO 日期:",leader:"LÍDER RESPONSÁVEL DA ÁREA 负责任的:",help:"HELP CHAIN 帮助链:"};
+  let audit = null, auditBusy = false;
+  function newAudit() {
+    audit = {id:newId(),line:LINE,type:"audit",startedAt:new Date().toISOString(),fields:{date:todayKey(),area:"",turno:"",leader:"",help:""},photos:{},savedId:null};
+  }
+  function auditText(item) {
+    return [auditTitle(lineOf(item)), ...Object.entries(auditFields).map(([k,label])=>label+" "+(k==="date" && item.fields[k] ? formatDate(dateFromKey(item.fields[k])) : item.fields[k]||""))].join("\n\n");
+  }
+  function auditSlots(item) {
+    return [{key:"proof",title:"Comprovante de lançamento"}, ...AUDIT_LABELS.map((title,i)=>({key:"m"+(i+1),title}))].filter(x=>idsOf(item,x.key).length);
+  }
+  function renderAudit() {
+    const item=audit, root=$("audit-form"); root.replaceChildren();
+    const heading=document.createElement("h2");heading.textContent=auditTitle(lineOf(item));root.append(heading);
+    for(const [key,label] of Object.entries(auditFields)){
+      const wrap=document.createElement("div");wrap.className="field";
+      const lab=document.createElement("label");lab.className="field-label";lab.textContent=label;
+      const select=key==="area"||key==="turno";
+      const input=document.createElement(select?"select":"input");input.id="audit-"+key;lab.htmlFor=input.id;
+      if(select){const options=key==="turno"?["T1","T2","T3"]:lineOf(item)==="estamparia"?AUDIT_METAL:Array.from({length:19},(_,i)=>"Máquina "+String(i+1).padStart(2,"0"));for(const value of ["",...options])input.add(new Option(value||"Selecione",value));}
+      else input.type=key==="date"?"date":"text";
+      input.value=item.fields[key]||"";input.addEventListener("input",()=>{item.fields[key]=input.value;keepDraft(item);});wrap.append(lab,input);root.append(wrap);
+    }
+    const slots=[{key:"proof",title:"Comprovante de lançamento"},...AUDIT_LABELS.map((title,i)=>({key:"m"+(i+1),title}))];
+    for(const slot of slots){
+      if(slot.key==="m1"){const h=document.createElement("h2");h.textContent="-NC ENCONTRADA 发现的不符合项";root.append(h);}
+      const card=document.createElement("div");card.className="photo-block";const title=document.createElement("strong");title.textContent=slot.title;card.append(title);
+      const input=document.createElement("input");input.type="file";input.accept="image/*";input.multiple=true;input.disabled=auditBusy;card.append(input);
+      input.addEventListener("change",async()=>{if(auditBusy)return;const files=Array.from(input.files||[]);auditBusy=true;root.querySelectorAll('input[type=file],button').forEach(el=>el.disabled=true);$("audit-done").disabled=true;try{for(const file of files){const blob=await shrinkPhoto(file);const id=newId();await putPhoto(id,blob);item.photos[slot.key]=idsOf(item,slot.key).concat(id);keepDraft(item);}}catch(e){toast("Não foi possível guardar todas as fotos");}finally{auditBusy=false;$("audit-done").disabled=false;if(audit===item&&screenNow==="audit")renderAudit();}});
+      for(const id of idsOf(item,slot.key)){const row=document.createElement("div");const img=document.createElement("img");img.alt=slot.title;photoUrl(id).then(url=>{if(url)img.src=url;});const remove=document.createElement("button");remove.type="button";remove.className="btn btn-outline btn-small";remove.textContent="Remover foto";remove.disabled=auditBusy;remove.onclick=()=>{item.photos[slot.key]=idsOf(item,slot.key).filter(x=>x!==id);keepDraft(item);renderAudit();cleanPhotos();};row.append(img,remove);card.append(row);}
+      root.append(card);
+    }
+  }
+  $("audit-done").addEventListener("click",()=>{if(auditBusy)return;if(!audit.fields.area||!audit.fields.turno||!audit.fields.date){toast("Selecione data, área e turno");return;}keepDraft(audit);active="audit";go("done");});
+  $("start-audit").addEventListener("click",()=>{newAudit();go("audit");});
 
   /* ---------- Bloqueio (máscara: Bloqueio Injetora) ----------
      A parte fixa (títulos em português e chinês) nunca muda; só os campos são preenchidos. */
@@ -1366,22 +1407,24 @@
   async function renderPhotoBlocks(container, report) {
     container.innerHTML = "";
     if (report.type === "parada") return renderEvidenceBlock(container, report);
-    container.hidden = report.type !== "bloqueio";
-    if (report.type !== "bloqueio") return;
-    for (const item of photoBlocksOf(report)) {
+    container.hidden = !["bloqueio","audit"].includes(report.type);
+    if (container.hidden) return;
+    let nc=false;
+    for (const item of report.type==="audit"?auditSlots(report):photoBlocksOf(report)) {
+      if(report.type==="audit" && item.key!=="proof" && !nc){const h=document.createElement("h3");h.textContent="-NC ENCONTRADA 发现的不符合项";container.append(h);nc=true;}
       const card = document.createElement("div");
       card.className = "photo-block";
       const head = document.createElement("div");
       head.className = "photo-block-head";
       const title = document.createElement("strong");
-      const titleText = MASK[mk("bloqueio", lineOf(report))][item.key];
+      const titleText = report.type==="audit"?item.title:MASK[mk("bloqueio", lineOf(report))][item.key];
       title.textContent = titleText;
       const copyTitle = document.createElement("button");
       copyTitle.type = "button";
       copyTitle.className = "btn btn-outline btn-small";
       copyTitle.append(icon("i-copy"), document.createTextNode("Copiar título"));
       copyTitle.addEventListener("click", async () => toast((await copyText(titleText)) ? "Título copiado" : "Não deu para copiar"));
-      head.append(title, copyTitle);
+      if(report.type==="audit"&&item.key==="proof")head.append(title);else head.append(title, copyTitle);
       card.appendChild(head);
 
       const ids = idsOf(report, item.key);
@@ -1528,8 +1571,8 @@
     return !item.turno && !Object.entries(item.fields || {}).some(([key, value]) => key !== "marcacoes" && (value || "").trim());
   }
   function persistOpen() {
-    if (!["machines", "shift", "block", "stop", "done"].includes(screenNow)) return;
-    const item = screenNow === "machines" ? draft : screenNow === "shift" ? shift : screenNow === "block" ? block : screenNow === "stop" ? parada : current();
+    if (!["machines", "shift", "block", "stop", "audit", "done"].includes(screenNow)) return;
+    const item = screenNow === "machines" ? draft : screenNow === "shift" ? shift : screenNow === "block" ? block : screenNow === "stop" ? parada : screenNow === "audit" ? audit : current();
     if (!item || item.savedId || item.pristine) return; // salvo, ou limpo depois de salvar
     if (item.type === "troca" && isEmptyShift(item)) return; // nada escrito ainda
     if (item.type === "bloqueio" && isEmptyBlock(item)) return;
@@ -1545,7 +1588,7 @@
   const screens = Array.from(document.querySelectorAll("[data-screen]"));
   function go(name) {
     if (!user) name = "login";
-    const editing = ["machines", "shift", "block", "stop", "done"];
+    const editing = ["machines", "shift", "block", "stop", "audit", "done"];
     if (editing.includes(screenNow) && !editing.includes(name)) persistOpen();
     if (name !== "done") justSaved = null;
     screenNow = name;
@@ -1566,6 +1609,7 @@
     if (name === "shift") renderShift();
     if (name === "block") renderBlock();
     if (name === "stop") renderParada();
+    if (name === "audit") { active="audit"; if(!audit)newAudit(); renderAudit(); }
     if (name === "drafts") renderDrafts();
     if (name === "occ-view") renderOccView();
     if (name === "done") renderDone();
@@ -1612,6 +1656,7 @@
   }
 
   function draftSummary(item) {
+    if(item.type==="audit")return (item.fields.area||"Área não escolhida")+" · "+allIdsOf(item).length+" fotos";
     if (item.type === "parada") {
       const machine = machinesOf(lineOf(item)).find(other => other.id === item.machine);
       const photos = idsOf(item, "evidencias").length;
@@ -1706,7 +1751,7 @@
 
   function openDraft(item) {
     setLine(lineOf(item));
-    if (item.type === "parada") {
+    if (item.type === "audit") { audit=item; go("audit"); } else if (item.type === "parada") {
       parada = item;
       go("stop");
     } else if (item.type === "bloqueio") {
@@ -1886,12 +1931,12 @@
   });
 
   /* ---------- Relatório pronto ---------- */
-  const current = () => (active === "troca" ? shift : active === "bloqueio" ? block : active === "parada" ? parada : draft);
-  const textOf = report => (report.type === "bloqueio" ? buildBlockText(report) : report.type === "troca" ? buildShiftText(report)
+  const current = () => (active === "audit" ? audit : active === "troca" ? shift : active === "bloqueio" ? block : active === "parada" ? parada : draft);
+  const textOf = report => (report.type === "audit" ? auditText(report) : report.type === "bloqueio" ? buildBlockText(report) : report.type === "troca" ? buildShiftText(report)
     : report.type === "parada" ? buildParadaText(report) : report.type === "ocorrencia" ? buildOccText(report) : buildText(report));
-  const TITLES = { inicio: "Funcionamento de máquinas", troca: "Troca de turno", bloqueio: "Bloqueio", parada: "Parada de máquina" };
+  const TITLES = { audit:"Auditoria 6M", inicio: "Funcionamento de máquinas", troca: "Troca de turno", bloqueio: "Bloqueio", parada: "Parada de máquina" };
   const titleOf = report => (TITLES[report.type] || "Relatório") + " · " + LINES[lineOf(report)].name;
-  const editScreen = () => (active === "troca" ? "shift" : active === "bloqueio" ? "block" : active === "parada" ? "stop" : "machines");
+  const editScreen = () => (active === "audit" ? "audit" : active === "troca" ? "shift" : active === "bloqueio" ? "block" : active === "parada" ? "stop" : "machines");
 
   let justSaved = null; // relatório recém-salvo mostrado na tela "Relatório pronto"
 
@@ -1921,7 +1966,7 @@
       savedAt: new Date().toISOString(),
       text: textOf(source)
     };
-    if (source.type === "bloqueio") {
+    if (source.type === "audit") { report.fields=clone(source.fields); report.photos=clone(source.photos); } else if (source.type === "bloqueio") {
       report.kind = blockKind(source);
       report.fields = { ...source.fields };
       report.photos = blockKind(source) === "pallet"
@@ -1955,7 +2000,7 @@
     source.savedId = report.id;
     // Depois de salvar, o formulário fica limpo para o próximo relatório.
     justSaved = report;
-    if (source.type === "troca") { newShift(); shift.pristine = true; }
+    if (source.type === "audit") { newAudit(); audit.pristine=true; } else if (source.type === "troca") { newShift(); shift.pristine = true; }
     else if (source.type === "bloqueio") { newBlock(blockKind(source)); block.pristine = true; }
     else if (source.type === "parada") { newParada(); parada.pristine = true; }
     else { newDraft(); draft.pristine = true; }
@@ -1970,7 +2015,7 @@
   /* Editar um relatório salvo: vira um rascunho novo; o salvo original não muda. */
   function editSaved(report) {
     const copy = { id: newId(), line: report.line, type: report.type, startedAt: report.startedAt, savedId: null, fromReport: report.id };
-    if (report.type === "bloqueio") {
+    if (report.type === "audit") { copy.fields=clone(report.fields); copy.photos=clone(report.photos); } else if (report.type === "bloqueio") {
       copy.kind = blockKind(report);
       copy.fields = { ...(report.fields || {}) };
       copy.photos = { conforme: null, naoConforme: null, ...(report.photos || {}), localizacao: idsOf(report, "localizacao") };
@@ -2038,7 +2083,7 @@
     });
     const shown = reports.find(report => report.id === viewing);
     $("view-title").textContent = titleOf(shown);
-    if (shown.type === "troca" || shown.type === "bloqueio" || shown.type === "parada") {
+    if (shown.type === "troca" || shown.type === "bloqueio" || shown.type === "parada" || shown.type === "audit") {
       $("view-sub").textContent = "Salvo " + whenLabel(new Date(shown.savedAt)).toLowerCase();
     } else {
       const total = counts(shown.selections, lineOf(shown));
@@ -2128,9 +2173,9 @@
       const report = share.dataset.share === "view"
         ? load(KEY_REPORTS, []).find(item => item.id === viewing)
         : justSaved || current();
-      if (report && report.type === "bloqueio" && allIdsOf(report).length) {
+      if (report && ["bloqueio","audit"].includes(report.type) && allIdsOf(report).length) {
         const ids = [], names = [];
-        photoBlocksOf(report).forEach(item => idsOf(report, item.key).forEach((id, i) => { ids.push(id); names.push(item.key + "-" + (i + 1)); }));
+        (report.type==="audit"?auditSlots(report):photoBlocksOf(report)).forEach(item => idsOf(report, item.key).forEach((id, i) => { ids.push(id); names.push(item.key + "-" + (i + 1)); }));
         await sharePhotos(ids, text, names);
         return;
       }
