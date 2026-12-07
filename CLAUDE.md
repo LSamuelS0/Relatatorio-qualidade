@@ -53,7 +53,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 | `manifest.webmanifest`, `icons/` | App instalável ("Instalar no celular" / tela inicial) |
 | `README.md` | Apresentação do projeto |
 
-Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.14`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
+Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.15`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
 
 ## Versão 7 (17/11/2026, pedido do dono)
 
@@ -486,3 +486,6 @@ Antes de implementar ou modificar telas, comparar index.html e styles.css com os
 
 ## Procedimento de desenvolvimento — versão 7.14
 Antes de editar, ler CLAUDE.md, AUDITORIA-6M.md, index.html, styles.css e app.js. Usar Troca de turno como referência visual do 6M. Reutilizar classes, cores e fontes; preservar máscaras, persistência, fotos e sincronização. Não alterar telas fora do escopo. Atualizar versão e cache. Comparar em celular e desktop ou declarar testes pendentes. Avisar previamente se houver mudança nas regras Firebase. Apresentar proposta e aguardar aprovação antes de publicar na main.
+
+## Identidade visual e data — versão 7.15
+Auditoria 6M (ambos os setores): data local de hoje ao iniciar ou limpar uma auditoria, exibida DD/MM/AAAA em campo text-input somente leitura. Rascunhos retomados e relatórios salvos preservam a data original. Não alterar máscara ou armazenamento. Identidade visual obrigatória em todo o aplicativo: comparar com a tela existente mais próxima; para 6M, screen-shift (Troca de turno). Reutilizar head-row, head-text, icon-btn, text-btn, field, field-label, text-input, subtitle, turno-pick, turno, photo-slot, photo-add, photo-preview, bottom-bar, btn-primary e ícones existentes. Manter espaçamento dos filhos diretos de screen-shift, paleta, tipografia, bordas e responsividade; sem CSS novo desnecessário. Validar em celular e desktop ou declarar pendência; solicitar aprovação antes de publicar na main.
