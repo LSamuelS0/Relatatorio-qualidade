@@ -171,10 +171,10 @@ window.QUALITY_REPORT_DATA = {
      ===================================================================== */
   estamparia: {
     items: {
-      "Balancer 550": ["L2138000000301", "L2138000000321"],
-      "Balancer 580": ["L2138000A00011", "L2138000A00033"],
-      "Balancer 601": ["L2138000A00037", "L2138000A00038"],
-      "Balancer 640": [null],
+      "Conjunto Anel Hidro 550": ["L2138000000301", "L2138000000321"],
+      "Conjunto Anel Hidro 580": ["L2138000A00011", "L2138000A00033"],
+      "Conjunto Anel Hidro 601": ["L2138000A00037", "L2138000A00038"],
+      "Conjunto Anel Hidro 640": [null],
 
       "Chapa Inox 550": [null],
       "Chapa Inox 580 com Canaleta": [null],
@@ -212,12 +212,12 @@ window.QUALITY_REPORT_DATA = {
       "Cesto Interno 640 sem Canaleta": [null]
     },
     machines: [
-      { id: "BAL01", name: "Balancer 01", badge: "01", group: "Balancer", items: ["Balancer 580", "Balancer 601"] },
-      { id: "BAL02", name: "Balancer 02", badge: "02", group: "Balancer", items: ["Balancer 580", "Balancer 601"] },
-      { id: "BAL03", name: "Balancer 03", badge: "03", group: "Balancer", items: ["Balancer 580", "Balancer 601"] },
-      { id: "BAL04", name: "Balancer 04", badge: "04", group: "Balancer", items: ["Balancer 580", "Balancer 601"] },
-      { id: "BAL05", name: "Balancer 05", badge: "05", group: "Balancer", items: ["Balancer 550", "Balancer 580", "Balancer 601", "Balancer 640"] },
-      { id: "BAL06", name: "Balancer 06", badge: "06", group: "Balancer", items: ["Balancer 550", "Balancer 580", "Balancer 601", "Balancer 640"] },
+      { id: "BAL01", name: "Balancer 01", badge: "01", group: "Balancer", items: ["Conjunto Anel Hidro 580", "Conjunto Anel Hidro 601"] },
+      { id: "BAL02", name: "Balancer 02", badge: "02", group: "Balancer", items: ["Conjunto Anel Hidro 580", "Conjunto Anel Hidro 601"] },
+      { id: "BAL03", name: "Balancer 03", badge: "03", group: "Balancer", items: ["Conjunto Anel Hidro 580", "Conjunto Anel Hidro 601"] },
+      { id: "BAL04", name: "Balancer 04", badge: "04", group: "Balancer", items: ["Conjunto Anel Hidro 580", "Conjunto Anel Hidro 601"] },
+      { id: "BAL05", name: "Balancer 05", badge: "05", group: "Balancer", items: ["Conjunto Anel Hidro 550", "Conjunto Anel Hidro 580", "Conjunto Anel Hidro 601", "Conjunto Anel Hidro 640"] },
+      { id: "BAL06", name: "Balancer 06", badge: "06", group: "Balancer", items: ["Conjunto Anel Hidro 550", "Conjunto Anel Hidro 580", "Conjunto Anel Hidro 601", "Conjunto Anel Hidro 640"] },
 
       { id: "CES01", name: "Linha do Cesto 01 (manual)", badge: "01", group: "Linhas dos cestos", items: CESTO_INTERNO },
       { id: "CES02", name: "Linha do Cesto 02 (automática)", badge: "02", group: "Linhas dos cestos", items: CESTO_INTERNO },
