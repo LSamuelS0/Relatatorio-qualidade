@@ -20,3 +20,6 @@ Tipo audit em relatórios e rascunhos; campos fields, fotos photos (proof, m1...
 
 ## Regra obrigatória de identidade visual (07/12/2026)
 Antes de implementar ou modificar telas, comparar index.html e styles.css com os relatórios existentes (Funcionamento, Troca, Bloqueio, Parada). Reutilizar tile/tile-icon no grupo verde de relatórios Meixin, head-row/head-text/icon-btn, screen-shift, field/field-label/text-input, photo-add/photo-block, btn/btn-primary e btn-quiet danger. Preservar tokens CSS, paleta, tipografia, espaçamento, bordas e responsividade; não introduzir cores ou estilos independentes. Manter formulário 6M em uma página, máscaras e lógica intactas. Validar visual em celular e desktop antes de considerar concluído.
+
+## Procedimento de desenvolvimento — versão 7.14
+Antes de editar, ler CLAUDE.md, AUDITORIA-6M.md, index.html, styles.css e app.js. Usar Troca de turno como referência visual do 6M. Reutilizar classes, cores e fontes; preservar máscaras, persistência, fotos e sincronização. Não alterar telas fora do escopo. Atualizar versão e cache. Comparar em celular e desktop ou declarar testes pendentes. Avisar previamente se houver mudança nas regras Firebase. Apresentar proposta e aguardar aprovação antes de publicar na main.
