@@ -1,0 +1,19 @@
+# Auditoria 6M — requisitos oficiais (07/12/2026)
+Entrada direta pelo setor: Estamparia 6M ou Injetora 6M. Sem seleção adicional de setor. Formulário único.
+## Máscaras
+Ⓜ️AUDITORIA 6M 审计 - FABRICAÇÃO METAL 钣金🕵️‍♂️⚙️
+Ⓜ️AUDITORIA 6M 审计 - FABRICAÇÃO PLÁSTICO 注塑🕵️‍♂️⚙️
+Campos na ordem: DATA 生产日期:; ÁREA 区域:; TURNO 日期:; LÍDER RESPONSÁVEL DA ÁREA 负责任的:; HELP CHAIN 帮助链:.
+Após cabeçalho: fotos do comprovante de lançamento. Depois: -NC ENCONTRADA 发现的不符合项
+1M MÃO DE OBRA 操作员:
+2M MÁQUINA 机器:
+3M MATERIAL 材料:
+4M MÉTODO 方法:
+5M MEIO AMBIENTE 环境:
+6M MEDIDA 测量:
+Cada categoria aceita múltiplas fotos sem teto artificial; ocultar categoria vazia no resultado, preservar ordem e numeração. Permitir remoção individual. Limites físicos do navegador e Firebase continuam.
+## Áreas
+Injetora: Máquina 01 até Máquina 19, inclusive.
+Estamparia: Balancer 1 a 6; Linha do Cesto Manual 1; Linha do Cesto Automatizada 2 e 3; Linha do Gabinete; Prensa 80 / 110; Prensa Progressiva; Prensa Transfer. Chapa do Gabinete é Prensa Transfer, não duplicar. Não alterar IDs históricos do cadastro de produção.
+## Integração
+Tipo audit em relatórios e rascunhos; campos fields, fotos photos (proof, m1...m6), usando IndexedDB, compressão e fila Firebase existentes. Preservar regras de sete dias. Sem nova coleção. Testar em celular e computador: seleção, fotos múltiplas, ocultação, edição, sincronização e compartilhamento. Testes reais ainda pendentes.
