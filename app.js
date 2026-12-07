@@ -859,7 +859,12 @@
       const input=document.createElement(select?"select":"input");input.className="text-input";input.id="audit-"+key;lab.htmlFor=input.id;
       if(select){const options=key==="turno"?["T1","T2","T3"]:lineOf(item)==="estamparia"?AUDIT_METAL:Array.from({length:19},(_,i)=>"Máquina "+String(i+1).padStart(2,"0"));for(const value of ["",...options])input.add(new Option(value||"Selecione",value));}
       else {input.type=key==="date"?"date":"text";input.autocapitalize="characters";}
-      input.value=item.fields[key]||"";input.addEventListener("input",()=>{item.fields[key]=input.value;keepDraft(item);});wrap.append(lab,input);root.append(wrap);
+      if(key==="date"){
+        input.type="text";input.readOnly=true;input.value=formatDate(dateFromKey(item.fields.date));
+      }else{
+        input.value=item.fields[key]||"";input.addEventListener("input",()=>{item.fields[key]=input.value;keepDraft(item);});
+      }
+      wrap.append(lab,input);root.append(wrap);
     }
     const slots=[{key:"proof",title:"Comprovante de lançamento"},...AUDIT_LABELS.map((title,i)=>({key:"m"+(i+1),title}))];
     for(const slot of slots){
