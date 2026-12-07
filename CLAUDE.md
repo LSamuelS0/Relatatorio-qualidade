@@ -53,7 +53,7 @@ Público: pessoas com muito e com pouco contato com computador. A interface prec
 | `manifest.webmanifest`, `icons/` | App instalável ("Instalar no celular" / tela inicial) |
 | `README.md` | Apresentação do projeto |
 
-Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.15`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
+Versão atual dos arquivos: `?v=7.00` (`app.js`: `?v=7.16`; `styles.css`: `?v=7.08`; `cloud.js`: `?v=7.06`; `data.js`: `?v=7.03`). Ao mudar `styles.css`, `data.js`, `corretor.js` ou `app.js`, aumente o `?v=` nas linhas que os carregam no `index.html`; sem isso o celular pode continuar usando a versão antiga guardada em cache. Ao acrescentar ou renomear arquivos do app, atualize a lista `SHELL` e aumente `CACHE` no `sw.js`.
 
 ## Versão 7 (17/11/2026, pedido do dono)
 
@@ -489,3 +489,6 @@ Antes de editar, ler CLAUDE.md, AUDITORIA-6M.md, index.html, styles.css e app.js
 
 ## Identidade visual e data — versão 7.15
 Auditoria 6M (ambos os setores): data local de hoje ao iniciar ou limpar uma auditoria, exibida DD/MM/AAAA em campo text-input somente leitura. Rascunhos retomados e relatórios salvos preservam a data original. Não alterar máscara ou armazenamento. Identidade visual obrigatória em todo o aplicativo: comparar com a tela existente mais próxima; para 6M, screen-shift (Troca de turno). Reutilizar head-row, head-text, icon-btn, text-btn, field, field-label, text-input, subtitle, turno-pick, turno, photo-slot, photo-add, photo-preview, bottom-bar, btn-primary e ícones existentes. Manter espaçamento dos filhos diretos de screen-shift, paleta, tipografia, bordas e responsividade; sem CSS novo desnecessário. Validar em celular e desktop ou declarar pendência; solicitar aprovação antes de publicar na main.
+
+## Versão 7.16 — cópia para o Meixin
+Na Auditoria 6M, Relatório pronto e Meus relatórios reutilizam renderPhotoBlocks, copyText e copyImage. Cada categoria com fotos oferece Copiar título (máscara exata) e cada imagem oferece Copiar foto individual e Enviar foto. NC ENCONTRADA possui Copiar título uma única vez quando houver categoria com fotos. Comprovante possui cópia individual de fotos, sem copiar título auxiliar que não integra a máscara. Categorias vazias ocultas. Títulos longos em field-label e botão abaixo para evitar transbordamento no celular; sem CSS novo. Preservar ordem, máscaras, armazenamento e sincronização. Sem novas regras Firebase. Sintaxe validada; testes em dispositivos pendentes.
