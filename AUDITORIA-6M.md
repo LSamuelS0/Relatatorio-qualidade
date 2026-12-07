@@ -17,3 +17,6 @@ Injetora: Máquina 01 até Máquina 19, inclusive.
 Estamparia: Balancer 1 a 6; Linha do Cesto Manual 1; Linha do Cesto Automatizada 2 e 3; Linha do Gabinete; Prensa 80 / 110; Prensa Progressiva; Prensa Transfer. Chapa do Gabinete é Prensa Transfer, não duplicar. Não alterar IDs históricos do cadastro de produção.
 ## Integração
 Tipo audit em relatórios e rascunhos; campos fields, fotos photos (proof, m1...m6), usando IndexedDB, compressão e fila Firebase existentes. Preservar regras de sete dias. Sem nova coleção. Testar em celular e computador: seleção, fotos múltiplas, ocultação, edição, sincronização e compartilhamento. Testes reais ainda pendentes.
+
+## Regra obrigatória de identidade visual (07/12/2026)
+Antes de implementar ou modificar telas, comparar index.html e styles.css com os relatórios existentes (Funcionamento, Troca, Bloqueio, Parada). Reutilizar tile/tile-icon no grupo verde de relatórios Meixin, head-row/head-text/icon-btn, screen-shift, field/field-label/text-input, photo-add/photo-block, btn/btn-primary e btn-quiet danger. Preservar tokens CSS, paleta, tipografia, espaçamento, bordas e responsividade; não introduzir cores ou estilos independentes. Manter formulário 6M em uma página, máscaras e lógica intactas. Validar visual em celular e desktop antes de considerar concluído.
